@@ -341,45 +341,45 @@ public class ExileInput2Settings : ISettings
     {
         var seed = Seed;
 
-        ImGuiNET.ImGui.SetNextItemWidth(160f);
+        ImGui.SetNextItemWidth(160f);
 
-        if (ImGuiNET.ImGui.InputInt("Seed##exileInput2Seed", ref seed, 0, 0))
+        if (ImGui.InputInt("Seed##exileInput2Seed", ref seed, 0, 0))
             Seed = seed;
 
-        ImGuiNET.ImGui.SameLine();
+        ImGui.SameLine();
 
-        if (ImGuiNET.ImGui.Button("New seed##exileInput2NewSeed"))
+        if (ImGui.Button("New seed##exileInput2NewSeed"))
             Seed = NewSeed();
 
-        ImGuiNET.ImGui.SameLine();
+        ImGui.SameLine();
 
-        if (ImGuiNET.ImGui.Button("Reset to defaults##exileInput2Reset"))
+        if (ImGui.Button("Reset to defaults##exileInput2Reset"))
             ResetToDefaults();
 
-        ImGuiNET.ImGui.SameLine();
-        ImGuiNET.ImGui.TextDisabled("(?)");
+        ImGui.SameLine();
+        ImGui.TextDisabled("(?)");
 
-        if (ImGuiNET.ImGui.IsItemHovered())
-            ImGuiNET.ImGui.SetTooltip(SeedHelp);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(SeedHelp);
 
-        ImGuiNET.ImGui.Spacing();
-        ImGuiNET.ImGui.TextDisabled(Seed == 0 ? "With seed 0, the sliders as they are:" : "With this seed, as used:");
+        ImGui.Spacing();
+        ImGui.TextDisabled(Seed == 0 ? "With seed 0, the sliders as they are:" : "With this seed, as used:");
 
         for (var i = 0; i < Varied.Length; i++)
         {
             var (name, node) = Varied[i];
             var change = (SeedFactor(Seed, i) - 1f) * 100f;
 
-            ImGuiNET.ImGui.TextUnformatted($"  {name}: {Used(i)}" +
+            ImGui.TextUnformatted($"  {name}: {Used(i)}" +
                                 (Seed == 0 ? "" : $"   (slider {node.Value}, {(change >= 0 ? "+" : "")}{change:0}%)"));
         }
 
         var hold = UsedClickHold;
         var modifier = UsedModifierTiming;
 
-        ImGuiNET.ImGui.TextUnformatted($"  Click Hold (ms): {hold.Least} / {hold.Usual} / {hold.Most}" +
+        ImGui.TextUnformatted($"  Click Hold (ms): {hold.Least} / {hold.Usual} / {hold.Most}" +
                             (Seed == 0 ? "" : "   (shortest / usual / longest, each up to 5% from its slider)"));
-        ImGuiNET.ImGui.TextUnformatted($"  Modifier Timing (ms): {modifier.Least} / {modifier.Usual} / {modifier.Most}");
+        ImGui.TextUnformatted($"  Modifier Timing (ms): {modifier.Least} / {modifier.Usual} / {modifier.Most}");
     }
 
     /// <summary>Every slider and switch back to its default. The seed is left as it is.</summary>
@@ -445,7 +445,7 @@ public class AdvancedSettings
     {
         var use = UseHardwareInput.Value;
 
-        if (ImGuiNET.ImGui.Checkbox("Use Hardware Input##exileInput2HardwareInput", ref use))
+        if (ImGui.Checkbox("Use Hardware Input##exileInput2HardwareInput", ref use))
         {
             // Not ticked at all on a system without the boards; one with them is opened by the plugin's next tick.
             if (use && Boards.Unavailable() is { } why)
@@ -464,17 +464,17 @@ public class AdvancedSettings
         Help("Send input through the hardware-input boards.");
 
         if (use && Boards.Status is { Length: > 0 } status)
-            ImGuiNET.ImGui.TextDisabled(status);
+            ImGui.TextDisabled(status);
 
         if (!use)
             Warn(Boards.Warning);
 
         // Kept as set while hardware input is off, and greyed out: it means nothing without the boards.
-        ImGuiNET.ImGui.BeginDisabled(!use);
+        ImGui.BeginDisabled(!use);
 
         var reroute = RerouteOtherInput.Value;
 
-        if (ImGuiNET.ImGui.Checkbox("Reroute Other Plugin Inputs##exileInput2Reroute", ref reroute))
+        if (ImGui.Checkbox("Reroute Other Plugin Inputs##exileInput2Reroute", ref reroute))
         {
             RerouteOtherInput.Value = reroute;
 
@@ -482,7 +482,7 @@ public class AdvancedSettings
                 Reroute.Warning = "";
         }
 
-        ImGuiNET.ImGui.EndDisabled();
+        ImGui.EndDisabled();
         Help("Send other plugins' input (e.g. ReAgent) through the boards too.");
 
         if (!reroute)
@@ -491,11 +491,11 @@ public class AdvancedSettings
 
     private static void Help(string text)
     {
-        ImGuiNET.ImGui.SameLine();
-        ImGuiNET.ImGui.TextDisabled("(?)");
+        ImGui.SameLine();
+        ImGui.TextDisabled("(?)");
 
-        if (ImGuiNET.ImGui.IsItemHovered())
-            ImGuiNET.ImGui.SetTooltip(text);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(text);
     }
 
     private static void Warn(string text)
@@ -503,8 +503,8 @@ public class AdvancedSettings
         if (string.IsNullOrEmpty(text))
             return;
 
-        ImGuiNET.ImGui.PushTextWrapPos(0f);
-        ImGuiNET.ImGui.TextColored(new System.Numerics.Vector4(1f, 0.75f, 0.2f, 1f), text);
-        ImGuiNET.ImGui.PopTextWrapPos();
+        ImGui.PushTextWrapPos(0f);
+        ImGui.TextColored(new System.Numerics.Vector4(1f, 0.75f, 0.2f, 1f), text);
+        ImGui.PopTextWrapPos();
     }
 }
